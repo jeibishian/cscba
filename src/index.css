@@ -1,0 +1,168 @@
+/* stylelint-disable */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here.
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --radius: 0.25rem;
+    /* 品牌色：网络空间安全学院院徽深蓝主色系 */
+    --background: 216 24% 96%;
+    --foreground: 213 58% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 213 58% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 58% 15%;
+    --primary: 218 62% 37%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 216 34% 90%;
+    --secondary-foreground: 213 58% 15%;
+    --muted: 216 34% 90%;
+    --muted-foreground: 213 20% 42%;
+    --accent: 218 70% 94%;
+    --accent-foreground: 218 62% 30%;
+    --destructive: 351 84% 38%;
+    --border: 216 22% 82%;
+    --input: 216 22% 82%;
+    --ring: 218 62% 37%;
+    --chart-1: 218 62% 37%;
+    --chart-2: 210 55% 55%;
+    --chart-3: 218 35% 55%;
+    --chart-4: 216 30% 68%;
+    --chart-5: 216 25% 80%;
+    --sidebar-background: 216 24% 94%;
+    --sidebar-foreground: 213 40% 25%;
+    --sidebar-primary: 218 62% 37%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 218 70% 92%;
+    --sidebar-accent-foreground: 218 62% 30%;
+    --sidebar-border: 216 22% 82%;
+    --sidebar-ring: 218 62% 37%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* 功能性评级配色（PRD 通用 UI 约定） */
+    --grade-a-bg: 142 55% 92%;
+    --grade-a-fg: 142 60% 24%;
+    --grade-b-bg: 218 60% 94%;
+    --grade-b-fg: 218 60% 32%;
+    --grade-c-bg: 216 22% 90%;
+    --grade-c-fg: 213 20% 40%;
+    --grade-d-bg: 8 70% 94%;
+    --grade-d-fg: 8 60% 38%;
+    /* 模板标题配色 */
+    --tpl-upper: 142 60% 24%;
+    --tpl-normal: 218 60% 38%;
+    --tpl-lower: 28 85% 42%;
+    /* 雷达图球员对比系列配色 */
+    --radar-1: 218 62% 37%;
+    --radar-2: 210 55% 55%;
+    --radar-3: 28 85% 45%;
+  }
+
+  .dark {
+    --background: 216 35% 9%;
+    --foreground: 216 30% 90%;
+    --card: 216 32% 12%;
+    --card-foreground: 216 30% 90%;
+    --popover: 216 32% 12%;
+    --popover-foreground: 216 30% 90%;
+    --primary: 218 60% 60%;
+    --primary-foreground: 216 45% 10%;
+    --secondary: 216 24% 20%;
+    --secondary-foreground: 216 30% 90%;
+    --muted: 216 24% 20%;
+    --muted-foreground: 216 15% 65%;
+    --accent: 218 40% 22%;
+    --accent-foreground: 218 60% 75%;
+    --destructive: 351 65% 55%;
+    --border: 216 20% 24%;
+    --input: 216 20% 24%;
+    --ring: 218 60% 60%;
+    --chart-1: 218 60% 62%;
+    --chart-2: 210 55% 65%;
+    --chart-3: 218 40% 65%;
+    --chart-4: 216 30% 55%;
+    --chart-5: 216 25% 40%;
+    --sidebar-background: 216 35% 11%;
+    --sidebar-foreground: 216 25% 82%;
+    --sidebar-primary: 218 60% 60%;
+    --sidebar-primary-foreground: 216 45% 10%;
+    --sidebar-accent: 218 35% 22%;
+    --sidebar-accent-foreground: 218 60% 78%;
+    --sidebar-border: 216 20% 24%;
+    --sidebar-ring: 218 60% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --grade-a-bg: 142 45% 22%;
+    --grade-a-fg: 142 50% 82%;
+    --grade-b-bg: 218 50% 22%;
+    --grade-b-fg: 218 65% 80%;
+    --grade-c-bg: 216 20% 24%;
+    --grade-c-fg: 216 20% 75%;
+    --grade-d-bg: 8 50% 26%;
+    --grade-d-fg: 8 60% 80%;
+    --tpl-upper: 142 50% 62%;
+    --tpl-normal: 218 60% 70%;
+    --tpl-lower: 28 80% 58%;
+    /* 雷达图球员对比系列配色（暗色） */
+    --radar-1: 218 60% 72%;
+    --radar-2: 210 60% 72%;
+    --radar-3: 28 80% 62%;
+  }
+}
+
+@font-face {
+  font-family: 'Source Han Serif CN';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://resource-static.bj.bcebos.com/fonts-skill/SourceHanSerifCN-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Source Han Serif CN';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('https://resource-static.bj.bcebos.com/fonts-skill/SourceHanSerifCN-SemiBold.woff2') format('woff2');
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  /* 彻底屏蔽 Edge / Chromium / IE 原生密码框自带的显示密码与清空按钮，防止与自定义眼睛图标重叠 */
+  input[type="password"]::-ms-reveal,
+  input[type="password"]::-ms-clear,
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Source Han Serif CN', 'Songti SC', 'SimSun', serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+  }
+}
